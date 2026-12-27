@@ -1,5 +1,5 @@
 import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from typing import Optional
 
 class FamilyCreate(BaseModel):
@@ -62,6 +62,12 @@ class TodoResponse(TodoBase):
     created_at: datetime.datetime
     owner_id: int
     owner: UserResponse
+
+    # Stored as UTC without a timezone. Say so, or browsers read it as local time.
+    @field_validator("created_at")
+    @classmethod
+    def mark_as_utc(cls, value: datetime.datetime) -> datetime.datetime:
+        return value if value.tzinfo else value.replace(tzinfo=datetime.timezone.utc)
 
     class Config:
         from_attributes = True
