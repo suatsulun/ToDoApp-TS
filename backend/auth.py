@@ -13,7 +13,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SECRET_KEY = os.getenv("SECRET_KEY", "temporary-unsafe-key-for-dev")
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("CRITICAL ERROR: SECRET_KEY is not set in the .env file!")
 
 
 router = APIRouter(
