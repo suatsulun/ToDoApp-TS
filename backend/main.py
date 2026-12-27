@@ -238,12 +238,3 @@ def update_password(password_data: schemas.PasswordUpdate, db: Session = Depends
     except Exception as e:
         raise HTTPException(status_code=500, detail="Password update failed") from e
     return {"message": "Password updated successfully!"}
-
-@app.delete("/api/admin/cleanup-family/{family_id}")
-def admin_delete_family(family_id: int, db: Session = Depends(get_db)):
-    db.query(models.Invitation).filter(models.Invitation.family_id == family_id).delete()
-    deleted_count = db.query(models.Family).filter(models.Family.id == family_id).delete()
-    db.commit()
-    if deleted_count == 0:
-        return {"message": f"Family {family_id} not found."}
-    return {"message": f"Successfully nuked Family {family_id}."}
